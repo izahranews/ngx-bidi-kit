@@ -1,0 +1,230 @@
+/* Logical properties only: this file passes `bidi-kit css` with no finding. */
+:host {
+  display: block;
+  min-block-size: 100vh;
+}
+
+.top {
+  background: var(--surface);
+  border-block-end: 1px solid var(--border);
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+.top__inner {
+  max-inline-size: 960px;
+  margin-inline: auto;
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+h1 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.switcher {
+  display: inline-flex;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+  background: var(--bg);
+}
+.switcher__btn {
+  font: inherit;
+  font-size: 0.95rem;
+  min-inline-size: 84px;
+  min-block-size: 36px;
+  padding-inline: 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+.switcher__btn:hover {
+  background: var(--hover);
+}
+.switcher__btn[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.page {
+  max-inline-size: 960px;
+  margin-inline: auto;
+  padding: 24px 20px 64px;
+}
+.lead {
+  font-size: 1.1rem;
+  margin-block: 0 4px;
+}
+.state {
+  color: var(--muted);
+  margin-block: 0 20px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin-block-end: 18px;
+}
+h2 {
+  font-size: 1.05rem;
+  margin-block: 0 4px;
+}
+.note {
+  color: var(--muted);
+  margin-block: 0 14px;
+  font-size: 0.95rem;
+}
+
+.pairs {
+  display: grid;
+  grid-template-columns: minmax(150px, max-content) 1fr;
+  gap: 8px 24px;
+  margin: 0;
+}
+.pairs dt {
+  color: var(--muted);
+}
+.pairs dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+.compare {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.compare th,
+.compare td {
+  text-align: start;
+  padding: 9px 10px;
+  border-block-end: 1px solid var(--border);
+}
+.compare thead th {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.compare tbody th {
+  font-weight: 500;
+}
+.compare td span {
+  white-space: nowrap; /* a phone number or a reference is never cut in two */
+}
+.compare td:last-child {
+  background: var(--good-bg);
+}
+
+.names {
+  margin: 0;
+  padding-inline-start: 20px;
+  line-height: 1.9;
+}
+
+.menu-row {
+  display: flex;
+}
+.btn {
+  font: inherit;
+  min-block-size: 40px;
+  padding-inline: 16px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+}
+.btn:hover {
+  background: var(--hover);
+}
+.menu {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 180px;
+  padding: 6px;
+  margin-block-start: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.16);
+}
+.menu__item {
+  font: inherit;
+  text-align: start;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+.menu__item:hover,
+.menu__item:focus-visible {
+  background: var(--hover);
+}
+
+.code {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--code-bg);
+  color: var(--code-text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.9rem;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 16px 14px;
+  }
+  /* each row: its label on top, the two values side by side underneath */
+  .compare,
+  .compare thead,
+  .compare tbody {
+    display: block;
+  }
+  .compare tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .compare thead th:first-child {
+    display: none;
+  }
+  .compare tbody th {
+    grid-column: 1 / -1;
+    border-block-end: 0;
+    padding: 10px 6px 0;
+  }
+  .compare td,
+  .compare thead th {
+    padding: 6px;
+  }
+  .pairs {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .pairs dd {
+    margin-block-end: 8px;
+  }
+}

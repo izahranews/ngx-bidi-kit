@@ -1,0 +1,44 @@
+/* Light and dark themes. Contrast of text on background is at least 4.5:1 in both. */
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --text: #16191d;
+  --muted: #4d5560;
+  --border: #e1e4e8;
+  --border-strong: #c4c9d0;
+  --hover: #eceff3;
+  --accent: #0f5f66;
+  --on-accent: #ffffff;
+  --good-bg: #eef8f2;
+  --focus: #0f5f66;
+  --code-bg: #16191d;
+  --code-text: #e8eaed;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1215;
+    --surface: #171b20;
+    --text: #e8eaed;
+    --muted: #a9b1bb;
+    --border: #2a3038;
+    --border-strong: #3b434d;
+    --hover: #232a31;
+    --accent: #5fc2c9;
+    --on-accent: #0b1a1c;
+    --good-bg: #13261c;
+    --focus: #5fc2c9;
+    --code-bg: #0b0d10;
+    --code-text: #e8eaed;
+  }
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, 'Segoe UI', 'Noto Sans', 'Noto Sans Arabic', 'Noto Sans Hebrew', Tahoma, sans-serif;
+  line-height: 1.5;
+}
+body {
+  margin: 0;
+}

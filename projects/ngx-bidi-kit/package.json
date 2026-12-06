@@ -1,0 +1,44 @@
+{
+  "name": "ngx-bidi-kit",
+  "version": "1.0.1",
+  "peerDependencies": {
+    "@angular/common": ">=21.0.0 <22.0.0",
+    "@angular/core": ">=21.0.0 <22.0.0",
+    "@angular/cdk": ">=21.0.0 <22.0.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false,
+  "description": "Right-to-left and multilingual toolkit for Angular: language switching without reload, Arabic/Hebrew-safe number and date formatting, bidi isolation, and checkers for translation files and CSS.",
+  "keywords": [
+    "angular",
+    "rtl",
+    "bidi",
+    "i18n",
+    "arabic",
+    "hebrew",
+    "persian",
+    "localization",
+    "directionality",
+    "translation"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/izahranews/ngx-bidi-kit.git"
+  },
+  "homepage": "https://github.com/izahranews/ngx-bidi-kit#readme",
+  "bugs": {
+    "url": "https://github.com/izahranews/ngx-bidi-kit/issues"
+  },
+  "author": "IZ WEB SERVICES",
+  "bin": {
+    "bidi-kit": "cli/bidi-kit.mjs"
+  },
+  "peerDependenciesMeta": {
+    "@angular/cdk": {
+      "optional": true
+    }
+  }
+}

@@ -1,0 +1,102 @@
+<header class="top">
+  <div class="top__inner">
+    <h1>{{ t('title') }}</h1>
+    <nav class="switcher" [attr.aria-label]="t('language')">
+      @for (l of lang.languages; track l.code) {
+        <button type="button" class="switcher__btn" [attr.lang]="l.code" [attr.dir]="l.dir"
+                [attr.aria-pressed]="l.code === lang.code()" (click)="lang.use(l.code)"
+                [attr.data-test]="'lang-' + l.code">{{ l.label }}</button>
+      }
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <p class="lead">{{ t('intro') }}</p>
+  <p class="state">{{ t('current') }} <strong bkLtr data-test="dir">{{ lang.dir() }}</strong></p>
+
+  <section class="card" aria-labelledby="h-formats">
+    <h2 id="h-formats">{{ t('formatsTitle') }}</h2>
+    <p class="note">{{ t('formatsNote') }}</p>
+    <dl class="pairs">
+      <dt>{{ t('number') }}</dt><dd data-test="fmt-number">{{ sample.number | bkNumber }}</dd>
+      <dt>{{ t('amount') }}</dt><dd data-test="fmt-money">{{ sample.amount | bkMoney: 'MAD' }}</dd>
+      <dt>{{ t('unknownCurrency') }}</dt><dd data-test="fmt-money-unknown">{{ sample.amount | bkMoney: 'DH' }}</dd>
+      <dt>{{ t('percent') }}</dt><dd data-test="fmt-percent">{{ sample.ratio | bkPercent }}</dd>
+      <dt>{{ t('date') }}</dt><dd data-test="fmt-date">{{ sample.day | bkDate }}</dd>
+      <dt>{{ t('dateTime') }}</dt><dd data-test="fmt-datetime">{{ sample.day | bkDate: 'datetime' }}</dd>
+      <dt>{{ t('longDate') }}</dt><dd data-test="fmt-long">{{ sample.day | bkDate: 'long' }}</dd>
+    </dl>
+  </section>
+
+  <section class="card" aria-labelledby="h-flip">
+    <h2 id="h-flip">{{ t('flipTitle') }}</h2>
+    <p class="note">{{ t('flipNote') }}</p>
+    <div class="table-wrap">
+    <table class="compare">
+      <thead>
+        <tr><th scope="col"></th><th scope="col">{{ t('without') }}</th><th scope="col">{{ t('withKit') }}</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">{{ t('lastLogin') }}</th>
+          <td><span data-test="raw-datetime">{{ sample.dateTime }}</span></td>
+          <td><span bkLtr data-test="ltr-datetime">{{ sample.dateTime }}</span></td>
+        </tr>
+        <tr>
+          <th scope="row">{{ t('progress') }}</th>
+          <td><span data-test="raw-progress">{{ sample.progress }}</span></td>
+          <td><span bkLtr data-test="ltr-progress">{{ sample.progress }}</span></td>
+        </tr>
+        <tr>
+          <th scope="row">{{ t('phone') }}</th>
+          <td><span data-test="raw-phone">{{ sample.phone }}</span></td>
+          <td><span bkLtr data-test="ltr-phone">{{ sample.phone }}</span></td>
+        </tr>
+        <tr>
+          <th scope="row">{{ t('reference') }}</th>
+          <td><span data-test="raw-ref">{{ sample.reference }}</span></td>
+          <td><span bkLtr data-test="ltr-ref">{{ sample.reference }}</span></td>
+        </tr>
+        <tr>
+          <th scope="row">{{ t('address') }}</th>
+          <td><span data-test="raw-ip">{{ sample.ip }}</span></td>
+          <td><span bkLtr data-test="ltr-ip">{{ sample.ip }}</span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-user">
+    <h2 id="h-user">{{ t('userTitle') }}</h2>
+    <p class="note">{{ t('userNote') }}</p>
+    <ul class="names">
+      @for (name of sample.customers; track name; let i = $index) {
+        <li>{{ t('customer') }} <span bkAuto [attr.data-test]="'name-' + i">{{ name }}</span>.</li>
+      }
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="h-menu">
+    <h2 id="h-menu">{{ t('menuTitle') }}</h2>
+    <p class="note">{{ t('menuNote') }}</p>
+    <div class="menu-row">
+      <button type="button" class="btn" [cdkMenuTriggerFor]="menu" data-test="menu-trigger">{{ t('actions') }} ▾</button>
+    </div>
+    <ng-template #menu>
+      <div class="menu" cdkMenu data-test="menu">
+        <button type="button" class="menu__item" cdkMenuItem>{{ t('edit') }}</button>
+        <button type="button" class="menu__item" cdkMenuItem>{{ t('duplicate') }}</button>
+        <button type="button" class="menu__item" cdkMenuItem>{{ t('remove') }}</button>
+      </div>
+    </ng-template>
+  </section>
+
+  <section class="card" aria-labelledby="h-check">
+    <h2 id="h-check">{{ t('checkersTitle') }}</h2>
+    <p class="note">{{ t('checkersNote') }}</p>
+    <pre bkLtr class="code"><code>npx bidi-kit translations src/assets/i18n --base en
+npx bidi-kit css src</code></pre>
+  </section>
+</main>

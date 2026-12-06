@@ -1,0 +1,41 @@
+{
+  "name": "ngx-bidi-kit-workspace",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve demo",
+    "build:lib": "ng build ngx-bidi-kit && npm pack ./dist/ngx-bidi-kit --pack-destination dist && npm i --no-save ./dist/ngx-bidi-kit-1.0.1.tgz",
+    "build:demo": "ng build demo",
+    "test:lib": "ng test ngx-bidi-kit --watch=false",
+    "test:cli": "node --test projects/ngx-bidi-kit/cli-test/bidi-kit.test.mjs",
+    "test:browser": "playwright test",
+    "lint:rtl": "node projects/ngx-bidi-kit/cli/bidi-kit.mjs css projects",
+    "test": "npm run build:lib && npm run test:lib && npm run test:cli && npm run lint:rtl && npm run build:demo && npm run test:browser"
+  },
+  "private": true,
+  "packageManager": "npm@11.6.2",
+  "dependencies": {
+    "@angular/cdk": "^21.2.14",
+    "@angular/common": "^21.2.0",
+    "@angular/compiler": "^21.2.0",
+    "@angular/core": "^21.2.0",
+    "@angular/forms": "^21.2.0",
+    "@angular/platform-browser": "^21.2.0",
+    "@angular/router": "^21.2.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^21.2.32",
+    "@angular/cli": "^21.2.19",
+    "@angular/compiler-cli": "^21.2.0",
+    "@jsverse/transloco": "^8.4.0",
+    "@ngx-translate/core": "^17.0.0",
+    "@playwright/test": "^1.58.2",
+    "jsdom": "^28.0.0",
+    "ng-packagr": "^21.2.0",
+    "prettier": "^3.8.1",
+    "typescript": "~5.9.2",
+    "vitest": "^4.0.8"
+  }
+}
