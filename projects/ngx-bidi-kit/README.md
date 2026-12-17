@@ -194,6 +194,13 @@ data and may differ slightly between browsers and versions.
 `npm start` in the repository, then switch languages: every feature is on one page, with the problem and the fix side
 by side.
 
+## Need the whole interface?
+
+This kit covers language and direction. If you also need the screens, we sell
+[Zellige UI](https://izwebservices.gumroad.com/l/zellige-ui?utm_source=npm&utm_medium=readme&utm_campaign=ngx-bidi-kit), an Angular 21
+admin UI kit with forms, tables, charts and an application shell, all working right to left.
+[Try the live demo in Arabic](https://zellige.izwebservices.ma/?lang=ar). `ngx-bidi-kit` does not depend on it and stays free.
+
 ## License
 
 MIT © 2026 IZ WEB SERVICES. See `LICENSE`.

@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve demo",
-    "build:lib": "ng build ngx-bidi-kit && npm pack ./dist/ngx-bidi-kit --pack-destination dist && npm i --no-save ./dist/ngx-bidi-kit-1.0.1.tgz",
+    "build:lib": "ng build ngx-bidi-kit && npm pack ./dist/ngx-bidi-kit --pack-destination dist && npm i --no-save ./dist/ngx-bidi-kit-1.0.2.tgz",
     "build:demo": "ng build demo",
     "test:lib": "ng test ngx-bidi-kit --watch=false",
     "test:cli": "node --test projects/ngx-bidi-kit/cli-test/bidi-kit.test.mjs",

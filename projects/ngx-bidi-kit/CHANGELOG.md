@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.2 — 2026-12-17
+- Documentation: link to the Zellige UI live demo; the repository README now describes the 1.0.1 CSS checks.
+
 ## 1.0.1 — 2026-12-06
 
 `bidi-kit css` finds three more kinds of styles that break right-to-left pages (reported by real use on a

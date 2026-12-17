@@ -177,9 +177,11 @@ names) go in an allow file:
 **`css`** scans `.css`, `.scss`, `.sass`, `.less` and the `styles` of Angular components, and reports physical
 properties and values (`margin-left`, `padding-right`, `border-left`, `left`, `right`, corner radii, `text-align`,
 `float`, `clear` set to `left`/`right`) with their logical replacement (`margin-inline-start`, `inset-inline-end`,
-`text-align: end`...). Comments and strings are ignored. Silence a line on purpose with `/* bidi-kit-ignore */`, or the
-next one with `/* bidi-kit-ignore-next-line */`. Not detected: four-value shorthands such as `margin: 0 8px 0 0`, and
-transforms such as `translateX(-100%)`.
+`text-align: end`...). It also reports shorthands whose right and left values differ (`inset: 0 auto 0 0`,
+`margin: 0 8px 0 16px`, `border-radius: 8px 0 0 8px`) and, in templates and component files, style bindings on a
+physical side (`[style.left.%]`, `[style.margin-right.px]`). Comments and strings are ignored. Silence a line on purpose
+with `/* bidi-kit-ignore */` (`<!-- bidi-kit-ignore -->` in a template), or the next one with
+`/* bidi-kit-ignore-next-line */`. Not detected: transforms such as `translateX(-100%)`, and `[ngStyle]` objects.
 
 ## Compatibility
 
@@ -191,6 +193,13 @@ data and may differ slightly between browsers and versions.
 
 `npm start` in the repository, then switch languages: every feature is on one page, with the problem and the fix side
 by side.
+
+## Need the whole interface?
+
+This kit covers language and direction. If you also need the screens, we sell
+[Zellige UI](https://izwebservices.gumroad.com/l/zellige-ui?utm_source=npm&utm_medium=readme&utm_campaign=ngx-bidi-kit), an Angular 21
+admin UI kit with forms, tables, charts and an application shell, all working right to left.
+[Try the live demo in Arabic](https://zellige.izwebservices.ma/?lang=ar). `ngx-bidi-kit` does not depend on it and stays free.
 
 ## License
 
